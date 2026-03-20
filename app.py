@@ -117,24 +117,24 @@ def json_example():
 def chart_info():
     x = [Min_level, Max_level, time_buffer, temp_buffer]
     return jsonify(x)
-def gui():
-    while True:
-        print("Hello!")
-        if(Temperature1>0):
-            if(len(temp_buffer)<600):
-                time_buffer.append(datetime.today())
-                temp_buffer.append(Temperature1)
-            else:
-                time_buffer.pop(0)
-                temp_buffer.pop(0)
-                time_buffer.append(datetime.today())
-                temp_buffer.append(Temperature1)
-        time.sleep(10)
+# def gui():
+#     while True:
+#         print("Hello!")
+#         if(Temperature1>0):
+#             if(len(temp_buffer)<600):
+#                 time_buffer.append(datetime.today())
+#                 temp_buffer.append(Temperature1)
+#             else:
+#                 time_buffer.pop(0)
+#                 temp_buffer.pop(0)
+#                 time_buffer.append(datetime.today())
+#                 temp_buffer.append(Temperature1)
+#         time.sleep(10)
 
 if __name__ == "__main__":
-    thr1 = threading.Thread(target=gui, daemon=True)
-    thr1.start()
+    # thr1 = threading.Thread(target=gui, daemon=True)
+    # thr1.start()
     # t = Timer(10, gui)
     # t.start()
     # gui()
-    app.run(host = '0.0.0.0', debug=True)
+    app.run(host = '0.0.0.0', port=5000)
